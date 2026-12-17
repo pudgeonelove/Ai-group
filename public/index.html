@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0e13">
+<title>Штаб — команда ИИ-агентов</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-tab="chat">
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <h1>Штаб</h1>
+    <span id="mock-badge" class="badge" hidden></span>
+  </div>
+  <button type="button" id="reset" class="btn ghost small">Новая сессия</button>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Разделы">
+  <button type="button" role="tab" id="tab-chat" data-tab="chat" aria-selected="true">Чат</button>
+  <button type="button" role="tab" id="tab-team" data-tab="team" aria-selected="false">Команда</button>
+  <button type="button" role="tab" id="tab-files" data-tab="files" aria-selected="false">Файлы / Код</button>
+</nav>
+
+<main class="layout">
+
+  <section class="pane pane-chat" aria-labelledby="tab-chat">
+    <div class="pane-head"><h2>Зал переговоров</h2></div>
+    <div id="messages" class="messages scroll" role="log" aria-live="polite">
+      <div id="chat-empty" class="empty-state">
+        <p class="empty-title">Опишите задачу — штаб договорится и разделит работу</p>
+        <p class="empty-text">Агенты согласуют план, параллельно напишут файлы, а Судья проверит стыки и соберёт результат.</p>
+        <div class="examples">
+          <button type="button" class="chip-btn" data-example="Одностраничный сайт для кофейни: меню, адрес, форма бронирования столика">Сайт кофейни</button>
+          <button type="button" class="chip-btn" data-example="Презентация на 6 слайдов о том, как работает нейросеть, для школьников">Презентация</button>
+          <button type="button" class="chip-btn" data-example="Калькулятор ипотеки с графиком платежей, тёмная тема, работает на телефоне">Калькулятор</button>
+        </div>
+      </div>
+    </div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <div id="chips" class="chips" hidden></div>
+      <textarea id="prompt" rows="4" placeholder="Что нужно сделать? Можно вставить большой кусок кода…" aria-label="Задача для команды" spellcheck="false"></textarea>
+      <div class="composer-row">
+        <button type="button" id="attach" class="btn ghost icon" aria-label="Прикрепить файлы">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9"/></svg>
+        </button>
+        <div class="seg" role="radiogroup" aria-label="Режим">
+          <button type="button" role="radio" aria-checked="true" data-mode="auto">Авто</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="code">Код</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="presentation">Слайды</button>
+        </div>
+        <button type="submit" id="send" class="btn primary">
+          <span class="spin" aria-hidden="true"></span>
+          <span id="send-label">Запустить</span>
+        </button>
+      </div>
+      <input id="file-input" type="file" multiple accept=".txt,.md,.js,.html,.css,.json,.py" hidden>
+    </form>
+  </section>
+
+  <div class="side">
+    <section class="pane pane-team" aria-labelledby="tab-team">
+      <div class="pane-head"><h2>Команда</h2></div>
+      <div id="team" class="scroll body">
+        <div class="empty-state small"><p class="empty-text">Команда появится после согласования плана.</p></div>
+      </div>
+    </section>
+
+    <section class="pane pane-files" aria-labelledby="tab-files">
+      <div class="pane-head"><h2>Артефакты</h2></div>
+      <div id="artifacts" class="scroll body">
+        <div class="empty-state small"><p class="empty-text">Здесь появятся готовые файлы от Судьи.</p></div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>
